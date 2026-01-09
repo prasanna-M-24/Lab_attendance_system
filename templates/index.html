@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Lab Attendance</h2>
+    <p class="info">Lab: {{ lab }} | Session: {{ session }}</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="msg">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" id="attendanceForm">
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Registration Number</label>
+        <input type="text" name="reg_no" required>
+
+        <label>System Number</label>
+        <input type="text" name="system_no" required>
+
+        <button type="submit">Mark Attendance</button>
+    </form>
+
+    <form action="/finalize" method="get">
+        <button class="finalize">Finalize & Sort Attendance</button>
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
